@@ -1,4 +1,4 @@
-package com.example.rickandmortyapp.presentation.navigation
+package com.example.rickandmortyapp.ui.navigation
 
 
 import androidx.compose.runtime.Composable
@@ -7,8 +7,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.example.rickandmortyapp.presentation.detail.CharacterDetailScreen
-import com.example.rickandmortyapp.presentation.list.CharacterListScreen
+import com.example.rickandmortyapp.ui.detail.CharacterDetailScreen
+import com.example.rickandmortyapp.ui.list.CharacterListScreen
 
 sealed class Screen(val route: String) {
     data object CharacterList : Screen("character_list")

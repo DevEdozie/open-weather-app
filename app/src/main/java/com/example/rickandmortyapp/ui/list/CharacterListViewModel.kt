@@ -1,4 +1,4 @@
-package com.example.rickandmortyapp.presentation.list
+package com.example.rickandmortyapp.ui.list
 
 
 import androidx.lifecycle.ViewModel

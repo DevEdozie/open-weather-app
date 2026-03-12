@@ -1,4 +1,4 @@
-package com.example.rickandmortyapp.presentation.detail
+package com.example.rickandmortyapp.ui.detail
 
 
 import androidx.lifecycle.SavedStateHandle

@@ -8,8 +8,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
-import com.example.rickandmortyapp.presentation.navigation.AppNavigation
-import com.example.rickandmortyapp.presentation.theme.RickMortyTheme
+import com.example.rickandmortyapp.ui.navigation.AppNavigation
+import com.example.rickandmortyapp.ui.theme.RickMortyTheme
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint

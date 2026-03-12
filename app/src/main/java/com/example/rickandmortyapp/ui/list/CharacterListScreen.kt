@@ -1,4 +1,4 @@
-package com.example.rickandmortyapp.presentation.list
+package com.example.rickandmortyapp.ui.list
 
 
 import androidx.compose.foundation.background
@@ -22,7 +22,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import com.example.rickandmortyapp.domain.model.Character
-import com.example.rickandmortyapp.presentation.components.StatusBadge
+import com.example.rickandmortyapp.ui.components.StatusBadge
 
 
 @OptIn(ExperimentalMaterial3Api::class)

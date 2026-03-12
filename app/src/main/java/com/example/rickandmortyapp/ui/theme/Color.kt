@@ -1,4 +1,4 @@
-package com.example.rickandmortyapp.presentation.theme
+package com.example.rickandmortyapp.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
