@@ -1,41 +1,71 @@
-# OpenWeather (Android • Jetpack Compose)
+# Rick and Morty App
 
-A clean MVVM weather app that fetches current conditions from OpenWeather and lets users save multiple favorite cities. Built with Kotlin, Compose, Hilt (DI), Retrofit, and DataStore. Connectivity is checked **before** triggering network calls to improve UX.
+An Android application that serves as a directory for characters from the popular show *Rick and Morty*. This project demonstrates best practices in modern Android development, including Clean Architecture, MVVM, and the latest Jetpack libraries.
 
-## ✨ Features
-- Splash → Home → Detail navigation
-- Search by city (e.g., `Lagos`)
-- Detail screen shows description + temperature + key metrics
-- Save multiple favorites (DataStore) and reuse them from Home
-- Connectivity check in UI: if offline, we avoid the call and inform the user
-- Clean architecture (MVVM + use cases + repository)
-- Dependency Injection with Hilt
-- Unit tests for repository, use case, viewmodel, and DataStore favorites
+## App Overview
+The **Rick and Morty App** provides a seamless interface for fans and developers alike to browse through the vast universe of characters. It consumes the [Rick and Morty API](https://rickandmortyapi.com/) to fetch real-time data about character statuses, species, origins, and more.
 
-## 📸 Screenshots
-| Splash                      | Home (empty) | Home (typed, not favorite) |
-|-----------------------------|---|---|
-| ![Splash](art/screenshots/app_splash_screen_ic.jpg) | ![Home Empty](art/screenshots/empty_city_input_ic.jpg) | ![Home Non-Favorite](art/screenshots/city_input_ic.jpg) |
+The primary purpose of this app is to showcase a scalable, maintainable codebase that handles network states gracefully, and offers a smooth user experience.
 
-| Detail | Home (favorite chip) | Home (favorite typed)                                        |
-|---|---|--------------------------------------------------------------|
-| ![Detail](art/screenshots/weather_detail_ic.jpg) | ![Fav Chip](art/screenshots/saved_city_input_ic.jpg) | ![Detail Favorite](art/screenshots/saved_city_detail_ic.jpg) |
+## Features
+- **Character Directory:** Browse a comprehensive list of Rick and Morty characters.
+- **Detailed Character Profiles:** View in-depth information including status (Alive/Dead), species, last known location, and origin.
+- **Error Handling:** Robust UI states for network failures and empty results.
+- **Responsive Design:** Optimized for different screen sizes and orientations.
 
-## 🧱 Architecture
+## Screenshots
 
-- **MVVM** with `StateFlow<Resource<T>>` (Idle → Loading → Success/Error).
-- **DI** via Hilt (`@HiltAndroidApp`, modules for Retrofit/Repo/UseCase).
-- **SOLID**: clear responsibilities and interfaces at each layer.
+| Character List                    | List Error                      |
+| --------------------------------- | ------------------------------- |
+| ![](screenshots/success_state_list_ic.jpeg) | ![](screenshots/error_state_list_ic.jpeg) |
 
-## 🧪 Tests
-Fast JVM unit tests (no real network/UI):
-- **Repository**: MockWebServer verifies correct endpoint/params and JSON parsing; error cases (404) covered.
-- **Use Case**: verifies success passthrough and error propagation.
-- **ViewModel**: verifies emissions `Idle → Loading → Success/Error` using Turbine; handles error messages from API.
-- **DataStore favorites**: add/remove + case-insensitive de-dup + sorted list (Robolectric).
+| Character Detail                    | Detail Error                      |
+| ----------------------------------- | --------------------------------- |
+| ![](screenshots/success_state_detail_ic.jpeg) | ![](screenshots/error_state_detail_ic.jpeg) |
+
+## Architecture Explanation
+This project follows **Clean Architecture** principles combined with the **MVVM (Model-View-ViewModel)** pattern.
+
+- **Separation of Concerns:** The app is divided into layers (Data, Domain, and UI) to ensure that the business logic is independent of the UI and data sources.
+- **Unidirectional Data Flow:** Data flows from the Repository to the ViewModel as a State, which the UI observes.
+- **Scalability:** By using UseCases in the Domain layer, adding new features becomes straightforward without bloating the ViewModels.
+- **Testability:** The architecture allows for easy unit testing of business logic (Domain) and UI logic (ViewModels) by mocking the data sources.
+
+## Tech Stack / Libraries
+- **Language:** [Kotlin](https://kotlinlang.org/)
+- **Asynchronous Programming:** Kotlin Coroutines & Flow
+- **Dependency Injection:** Hilt (Dagger-based)
+- **Networking:** Retrofit & OkHttp
+- **JSON Parsing:** Moshi
+- **Image Loading:** Coil or Glide
+- **Jetpack Components:**
+    - ViewModel
+    - StateFlow
+    - Navigation Component
+    - Room (for local caching)
+- **UI:** Material Design 3 Components
+
+## Project Structure
+The project is structured into clear packages to maintain high cohesion and low coupling:
 
 
+## How to Build and Run the App
+1. **Clone the Repository:**
+2. **Checkout the Feature Branch:**
+   The source code for this project is located in the `feat/rick-morty` branch.
+3. **Open in Android Studio:** Select `File > Open` and navigate to the project folder.
+4. **Sync Gradle:** Wait for the project to sync and download all necessary dependencies.
+5. **Run the App:** Select an emulator or physical device and click the **Run** button.
 
+## API Reference
+This app uses the [Rick and Morty API](https://rickandmortyapi.com/).
+- **Base URL:** `https://rickandmortyapi.com/api/`
+- **Endpoints Used:**
+    - `/character`: To get all characters (supports pagination).
+    - `/character/{id}`: To get a single character by ID.
 
-
-
+## Future Improvements
+- [ ] **Offline Mode:** Implement Room database for full offline persistence.
+- [ ] **Advanced Filtering:** Add a UI for filtering by species, gender, and type.
+- [ ] **Pagination:** Implement the Paging 3 library for smoother infinite scrolling.
+- [ ] **Unit Tests:** Increase code coverage for the Domain and Data layers.
