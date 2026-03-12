@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "OpenWeather"
+rootProject.name = "RickAndMortyApp"
 include(":app")

@@ -1,5 +1,3 @@
-import java.util.Properties
-
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -9,25 +7,10 @@ plugins {
 }
 
 android {
-    namespace = "com.example.openweather"
+    namespace = "com.example.rickandmortyapp"
     compileSdk = 36
 
     defaultConfig {
-
-        // Read from local.properties first, then fall back to env var
-        val localProps = Properties().apply {
-            val f = rootProject.file("local.properties")
-            if (f.exists()) f.inputStream().use { load(it) }
-        }
-        val owKeyFromLocal = localProps.getProperty("OPENWEATHER_API_KEY") ?: ""
-        val owKeyFromEnv = providers.environmentVariable("OPENWEATHER_API_KEY").orNull ?: ""
-        val owKey = if (owKeyFromLocal.isNotBlank()) owKeyFromLocal else owKeyFromEnv
-
-        // Expose to BuildConfig
-        buildConfigField("String", "OPENWEATHER_API_KEY", "\"$owKey\"")
-
-
-
         applicationId = "com.example.openweather"
         minSdk = 24
         targetSdk = 36
@@ -83,6 +66,14 @@ dependencies {
     // Retrofit for API calls
     implementation("com.squareup.retrofit2:retrofit:2.11.0")
     implementation("com.squareup.retrofit2:converter-gson:2.11.0")
+
+    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
+
+    // Image Loading (Coil)
+    implementation("io.coil-kt:coil-compose:2.6.0")
+
+    // Coroutines
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
